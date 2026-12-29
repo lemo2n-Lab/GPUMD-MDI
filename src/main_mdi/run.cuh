@@ -51,12 +51,11 @@ public:
   void mdi_finalize_for_mdi();
 
 private:
-  void execute_run_in(const RunInput& run_input);
+  void execute_run_in(const RunInput& run_input, size_t first);
   void perform_a_run(const int number_of_steps);
   void compute_force();
   void parse_one_keyword(const std::vector<std::string>& tokens, const RunInput& run_input);
 
-  void parse_velocity(const std::vector<std::string>& tokens);
   void parse_velocity_ramp(const std::vector<std::string>& tokens);
   void parse_change_box(const std::vector<std::string>& tokens);
   void
@@ -76,7 +75,6 @@ private:
   double external_total_energy_ = 0.0;            // eV (system total)
   std::array<double, 9> external_stress_ = {0.0}; // eV/A^3 (3x3 row-major)
 
-  int has_velocity_in_xyz_ = 0;
   bool has_seen_dftd3_command_ = false;
   bool has_seen_kspace_command_ = false;
   bool has_replicate_ = false;
@@ -85,6 +83,7 @@ private:
   double global_time_ = 0.0; // run time of entire simulation (fs)
   double time_step_ = 1.0 / TIME_UNIT_CONVERSION;
   double max_distance_per_step_ = -1.0;
+  std::vector<GPU_Vector<double>> max_v2_;
   Atom atom_;
   GPU_Vector<double> thermo_; // some thermodynamic quantities
   Velocity velocity_;
